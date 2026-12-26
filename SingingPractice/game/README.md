@@ -4,20 +4,20 @@ Godot 4 (GDScript, 2D, 1280x720) karaoke game. It loads a prepared song from `..
 
 ## Open and run
 
-1. Prepare at least one song from the repository root:
+1. Prepare at least one song from the `SingingPractice` folder:
 
 ```bash
 python -m prep path/to/song.mp3 --fast
 ```
 
 2. Install [Godot 4.4+](https://godotengine.org/download) (4.8 works).
-3. Open Godot, choose **Import**, and select `game/project.godot`.
+3. Open Godot, choose **Import**, and select `SingingPractice/game/project.godot`.
 4. Press **F5** or the Play button.
 
 From a terminal:
 
 ```bash
-godot --path game
+godot --path SingingPractice/game
 ```
 
 The game scans `../songs/` for folders that contain `instrumental.wav`, `vocals.wav`, and `chart.json`.
@@ -25,7 +25,7 @@ The game scans `../songs/` for folders that contain `instrumental.wav`, `vocals.
 Headless load check:
 
 ```bash
-godot --headless --path game -s res://scripts/check_load.gd
+godot --headless --path SingingPractice/game -s res://scripts/check_load.gd
 ```
 
 ## Play

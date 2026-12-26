@@ -1,4 +1,5 @@
 .venv/
+SingingPractice/game/.godot/
 game/.godot/
 __pycache__/
 *.py[cod]
