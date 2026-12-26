@@ -24,7 +24,7 @@ func update_time(time: float) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, size), Color(0.05, 0.07, 0.12, 0.9), true)
+	draw_rect(Rect2(Vector2.ZERO, size), Color(0.05, 0.07, 0.12, 0.55), true)
 	if _lines.is_empty():
 		_draw_centered("No lyrics in this chart", Color(0.65, 0.7, 0.8), 20, size.y * 0.45)
 		return

@@ -8,9 +8,13 @@ config_version=5
 
 config/name="Vocal Highway"
 config/description="Rock Band-style vocal game for prepared songs"
-run/main_scene="res://scenes/main.tscn"
+run/main_scene="res://scenes/menu.tscn"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+GameState="*res://scripts/game_state.gd"
 
 [audio]
 

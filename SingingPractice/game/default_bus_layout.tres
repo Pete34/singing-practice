@@ -3,6 +3,10 @@
 [sub_resource type="AudioEffectCapture" id="AudioEffectCapture_mic"]
 buffer_length = 0.2
 
+[sub_resource type="AudioEffectSpectrumAnalyzer" id="AudioEffectSpectrumAnalyzer_inst"]
+buffer_length = 0.1
+fft_size = 2
+
 [resource]
 bus/1/name = &"MicInput"
 bus/1/solo = false
@@ -12,3 +16,11 @@ bus/1/volume_db = 0.0
 bus/1/send = &"Master"
 bus/1/effect/0/effect = SubResource("AudioEffectCapture_mic")
 bus/1/effect/0/enabled = true
+bus/2/name = &"Instrumental"
+bus/2/solo = false
+bus/2/mute = false
+bus/2/bypass_fx = false
+bus/2/volume_db = 0.0
+bus/2/send = &"Master"
+bus/2/effect/0/effect = SubResource("AudioEffectSpectrumAnalyzer_inst")
+bus/2/effect/0/enabled = true

@@ -1,0 +1,140 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/calibration_popup.gd" id="1"]
+
+[node name="CalibrationPopup" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.06, 0.72)
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -190.0
+offset_right = 280.0
+offset_bottom = 190.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 536.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 24
+text = "Mic Calibration"
+
+[node name="Hint" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 52.0
+offset_right = 536.0
+offset_bottom = 78.0
+theme_override_colors/font_color = Color(0.75, 0.8, 0.9, 1)
+text = "Sing or speak. Raise the gate until silence stays quiet."
+
+[node name="Meter" type="ProgressBar" parent="Panel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 92.0
+offset_right = 536.0
+offset_bottom = 118.0
+max_value = 100.0
+show_percentage = false
+
+[node name="LevelLabel" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 124.0
+offset_right = 536.0
+offset_bottom = 148.0
+text = "Waiting for mic..."
+
+[node name="GateCaption" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 164.0
+offset_right = 180.0
+offset_bottom = 188.0
+text = "Noise gate"
+
+[node name="GateSlider" type="HSlider" parent="Panel"]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 164.0
+offset_right = 460.0
+offset_bottom = 188.0
+max_value = 0.08
+step = 0.001
+value = 0.012
+
+[node name="GateValue" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 470.0
+offset_top = 164.0
+offset_right = 536.0
+offset_bottom = 188.0
+text = "0.012"
+
+[node name="LatencyCaption" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 208.0
+offset_right = 180.0
+offset_bottom = 232.0
+text = "Latency offset"
+
+[node name="LatencySlider" type="HSlider" parent="Panel"]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 208.0
+offset_right = 460.0
+offset_bottom = 232.0
+min_value = -200.0
+max_value = 400.0
+step = 5.0
+
+[node name="LatencyValue" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 470.0
+offset_top = 208.0
+offset_right = 536.0
+offset_bottom = 232.0
+text = "0 ms"
+
+[node name="LatencyHint" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 240.0
+offset_right = 536.0
+offset_bottom = 268.0
+theme_override_colors/font_color = Color(0.7, 0.76, 0.86, 1)
+text = "Increase if your hits land late. Decrease if they land early."
+
+[node name="CloseButton" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 300.0
+offset_right = 536.0
+offset_bottom = 340.0
+text = "Done"

@@ -104,7 +104,7 @@ static func pitch_class_distance(a: float, b: float) -> float:
 
 func _draw() -> void:
 	var rect := Rect2(Vector2.ZERO, size)
-	draw_rect(rect, Color(0.06, 0.09, 0.16, 0.94), true)
+	draw_rect(rect, Color(0.06, 0.09, 0.16, 0.62), true)
 	draw_rect(rect, Color(0.28, 0.38, 0.58, 0.7), false, 2.0)
 
 	_draw_lanes()
