@@ -1,4 +1,5 @@
 audio-separator[cpu]>=0.30.0
+av>=18.1.1,<19
 faster-whisper>=1.0.0
 librosa>=0.10.0
 numpy>=1.24.0

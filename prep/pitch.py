@@ -183,10 +183,13 @@ def pitch_curve_points(
 
 
 def _extract_torchcrepe(vocals_path: Path, fast: bool) -> tuple[np.ndarray, np.ndarray, float]:
+    import librosa
     import torch
     import torchcrepe
 
-    audio, sample_rate = torchcrepe.load.audio(str(vocals_path))
+    sample_rate = 16000
+    waveform, _ = librosa.load(str(vocals_path), sr=sample_rate, mono=True)
+    audio = torch.from_numpy(np.asarray(waveform, dtype=np.float32)).unsqueeze(0)
     hop_length = max(1, int(round(sample_rate * HOP_SECONDS)))
     device = "cuda:0" if torch.cuda.is_available() else "cpu"
     model = "tiny" if fast else "full"
@@ -233,7 +236,8 @@ def extract_pitch(vocals_path: Path, *, fast: bool = False) -> dict:
     try:
         midi, confidence, hop_seconds = _extract_torchcrepe(vocals_path, fast=fast)
         method = "torchcrepe"
-    except Exception:
+    except Exception as exc:
+        print(f"torchcrepe unavailable ({exc}); falling back to librosa.pyin", flush=True)
         midi, confidence, hop_seconds = _extract_pyin(vocals_path)
         method = "librosa.pyin"
 

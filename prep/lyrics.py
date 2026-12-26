@@ -4,6 +4,14 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import librosa
+import numpy as np
+
+
+def _load_whisper_audio(vocals_path: Path) -> np.ndarray:
+    audio, _ = librosa.load(str(vocals_path), sr=16000, mono=True)
+    return np.asarray(audio, dtype=np.float32)
+
 
 def transcribe_lyrics(
     vocals_path: Path,
@@ -15,7 +23,7 @@ def transcribe_lyrics(
 
     model = WhisperModel(model_size, device="cpu", compute_type="int8")
     segments, _info = model.transcribe(
-        str(vocals_path),
+        _load_whisper_audio(vocals_path),
         language=language,
         word_timestamps=True,
         vad_filter=True,

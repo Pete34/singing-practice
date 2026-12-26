@@ -21,7 +21,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-The first run downloads the separation, pitch, and Whisper models.
+The first run downloads the separation, pitch, and Whisper models. `av` is pinned below 19 because faster-whisper 1.2.1 still calls a PyAV argument that newer releases reject.
 
 ## Prepare a song
 
