@@ -46,3 +46,7 @@ python -m prep.test_pitch
 ```
 
 The verifier checks that both WAV stems exist and that `chart.json` has `title`, `duration`, `min_midi`, `max_midi`, `notes`, `pitch_curve`, and `lyrics` in the expected shape.
+
+## Play a prepared song
+
+Open `game/project.godot` in Godot 4 and run the main scene. The game loads `songs/<song_name>/` and plays a vocal highway against the chart. See `game/README.md` for controls.
